@@ -5,6 +5,7 @@
 !/.gitignore
 !/.forgejo/
 !/AGENTS.md
+!/a.sh
 !/architecture_diagram.png
 !/architecture_diagram.svg
 !/architecture_plan.md
