@@ -3,7 +3,6 @@
 # stays out of git. Add a new root file by un-ignoring it here as well.
 /*
 !/.gitignore
-!/.forgejo/
 !/AGENTS.md
 !/a.sh
 !/architecture_diagram.png
