@@ -23,57 +23,30 @@ require_remote() {
   fi
 }
 
-default_branch() {
-  local path="$1"
-  local remote="$2"
-  git -C "$path" ls-remote --symref "$remote" HEAD |
-    awk '$1 == "ref:" && $2 ~ /^refs\/heads\// { sub("^refs/heads/", "", $2); print $2; exit }'
-}
-
 sync_repo() {
   local repo_dir="$1"
   local path="$ROOT_DIR/$repo_dir"
   local label="${repo_dir#./}"
-  local origin_default github_default
+  local branch
 
   echo "==> syncing $label"
 
   require_remote "$path" origin
-  require_remote "$path" github
 
-  # Pull all refs from Forgejo, which is the source of truth.
-  git -C "$path" fetch --prune --force --tags origin
+  branch="$(git -C "$path" symbolic-ref --quiet --short HEAD)" || {
+    echo "error: $label is not on a branch" >&2
+    exit 1
+  }
 
-  origin_default="$(default_branch "$path" origin)"
-  github_default="$(default_branch "$path" github)"
+  git -C "$path" fetch --prune origin
 
-  local refspecs=()
-  local refname branch target tagref
-
-  while IFS= read -r refname; do
-    branch="${refname#refs/remotes/origin/}"
-    if [ "$branch" = "HEAD" ]; then
-      continue
+  if git -C "$path" rev-parse --verify --quiet "refs/remotes/origin/$branch" >/dev/null; then
+    if ! git -C "$path" merge-base --is-ancestor "origin/$branch" HEAD; then
+      git -C "$path" pull --rebase --autostash origin "$branch"
     fi
-    target="$branch"
-    if [ -n "$origin_default" ] && [ -n "$github_default" ] &&
-      [ "$branch" = "$origin_default" ] && [ "$origin_default" != "$github_default" ]; then
-      target="$github_default"
-    fi
-    refspecs+=("$refname:refs/heads/$target")
-  done < <(git -C "$path" for-each-ref --format='%(refname)' refs/remotes/origin)
-
-  while IFS= read -r tagref; do
-    if [ -n "$tagref" ]; then
-      refspecs+=("$tagref:$tagref")
-    fi
-  done < <(git -C "$path" ls-remote --tags --refs origin | awk '{print $2}')
-
-  if [ "${#refspecs[@]}" -gt 0 ]; then
-    git -C "$path" push --force github "${refspecs[@]}"
-  else
-    echo "no refs to push for $label"
   fi
+
+  git -C "$path" push --set-upstream origin "$branch"
 }
 
 main() {
