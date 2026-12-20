@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIRS=(
   "."
+  "litmus-control"
   "litmus-engine"
   "litmus-mods"
   "litmus-proto"
