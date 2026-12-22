@@ -12,7 +12,13 @@ Each repository may include its own `AGENTS.md` with repository-specific archite
 
 ## Agent Delegation
 
-**DO NOT USE SUBAGENTS.** Do not spawn, delegate to, request work from, or otherwise use sub-agents for any task. Handle all planning, implementation, testing, and review directly in the primary agent.
+The primary agent acts as the **brain and leader**: it owns planning, architecture and design decisions, user communication, scoping, task orchestration, final review, and version-control oversight.
+
+**Do not use built-in subagents** (e.g., native subagent spawning or swarms). Handle implementation and verification directly.
+
+When planning work or reviewing changes, you may consult Google Antigravity (`agy`) through the `agy-cli` skill for a second opinion. Treat its suggestions as reference material, not approval. The primary agent remains responsible for final decisions and verification.
+
+For every `agy` call, explicitly select **Gemini Helium** or **Gemini Neon**. **Never use Carbon**, even as a fallback, because it consumes credits too quickly. If neither allowed model is available, skip `agy` and continue independently.
 
 ---
 
@@ -44,7 +50,7 @@ Use this workflow for every request unless the user explicitly requests a differ
 ### Verification and review
 
 - Run the affected project's required checks and meaningful behavior tests. Verify acceptance examples and relevant failure paths; passing tests alone does not establish that the design or requirements are correct.
-- For substantial code changes, perform a separate self-review pass after implementation and disclose that the review was self-review.
+- For substantial code changes, perform a separate review pass after implementation and disclose how the review was performed.
 - Investigate findings, fix valid issues within scope, and rerun affected checks. Do not expand the task to address unrelated findings; report those separately.
 - Hand back a concise summary of behavior changes, consequential decisions and code locations needing human attention, checks actually run and their results, deviations from the design, and remaining concerns or unverified behavior.
 - After all work is complete, include in the final response an implementation structure overview listing affected files or modules and their responsibilities, followed by an explanation of the logic of each key function or code path changed, including inputs, outputs, control flow, and important failure handling. For documentation-only work, list the changed sections and the purpose of each rule instead.
