@@ -6,12 +6,10 @@
 !/AGENTS.md
 !/README.md
 !/a.sh
-!/base_structure.md
-!/base_structure.pdf
-!/minecraft_versions_1.15_to_26.4.pdf
 
 # Explicit denials; already covered by the rule above, kept for clarity.
 /.env
-/mods/
+/litmus-controller/
 /litmus-engine/
+/litmus-mods/
 /litmus-proto/

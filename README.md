@@ -1,17 +1,15 @@
 # Litmus Workspace
 
-本目录是 **Litmus** 多智能体 Minecraft 协作系统的总工作区，包含各子仓库以及本地参考文档。
+本目录是 **Litmus** 多智能体 Minecraft 协作系统的总工作区，包含各子仓库以及工作区管理脚本。
 
 ## 文档查阅
 
-项目的设计与技术文档主要维护在 **Outline**（<https://docs.tryst.online>）中，建议优先前往以下集合查阅最新内容：
+项目的设计文档、技术架构文档与参考资料统一维护在 **Outline**（<https://docs.tryst.online>）中，可前往以下集合查阅：
 
-- **litmus设计文档**：系统设计、架构决策与功能规划（<https://docs.tryst.online/collection/litmus-she-ji-wen-dang-sbRZbn22NE>）
-- **litmus技术文档**：实现细节、接口约定与技术参考（<https://docs.tryst.online/collection/litmus-ji-shu-wen-dang-PbNXlUkeQf>）
+- **litmus设计文档**：世界观、基地设定、职业与交互设计（<https://docs.tryst.online/collection/litmus-she-ji-wen-dang-sbRZbn22NE>）
+- **litmus技术文档**：总体技术架构、感知与寻路引擎设计、需求文档、模组选型与版本参考（<https://docs.tryst.online/collection/litmus-ji-shu-wen-dang-PbNXlUkeQf>）
 
-如果当前环境已配置 `outline` MCP 服务，也可以直接通过 Outline 查询对应集合与文档内容。
-
-工作区根目录同时也保留了部分本地架构与设计稿（如 `architecture_plan.md`、`rust_vision_nav_design.md`、`base_structure.md`）。若本地文档与 Outline 文档存在差异，请以双方核对后的最新结论为准。
+如果当前环境已配置 `outline` MCP 服务，也可以直接通过 Outline 查询对应集合与文档内容。各子仓库内部的开发说明与阶段性记录则保留在对应仓库的 `README.md` 或 `docs/` 下。
 
 ## 仓库结构
 
