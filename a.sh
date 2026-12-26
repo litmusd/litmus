@@ -6,8 +6,7 @@ REPO_DIRS=(
   "."
   "litmus-controller"
   "litmus-engine"
-  "litmus-mods"
-  "litmus-proto"
+  "litmus-server"
 )
 
 usage() {
@@ -30,6 +29,10 @@ sync_repo() {
   local label="${repo_dir#./}"
   local branch
 
+  if [[ ! -e "$path/.git" ]]; then
+    echo "==> skipping $label (not checked out)"
+    return
+  fi
   echo "==> syncing $label"
 
   require_remote "$path" origin

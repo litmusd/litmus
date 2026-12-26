@@ -2,9 +2,10 @@
 
 This directory contains the repositories for the **Litmus** multi-agent Minecraft system. When working from this workspace, keep these repository roles in mind:
 
-- `mods` (`litmus-mods`): Minecraft server-side Gradle (Kotlin DSL) repository containing `litmus-server` (embedded IPC, authentication, world-bridging, and Carpet fake-player control) and future standalone gameplay mods (`litmus-vitality`, `litmus-radio`, `litmus-siege`).
-- `litmus-engine`: Rust engine for perception, navigation, and agent execution communicating with `litmus-server` over the binary IPC protocol.
-- `litmus-proto`: Standalone shared Protobuf schema repository (`litmus/server/v1/server.proto`) consumed by `mods`, `litmus-engine`, and future services.
+- `litmus-server`: standalone Java bridge (`core` and `fabric`); owns Server v1 and includes a Python CLI. Future gameplay mods belong in separate repositories.
+- `litmus-engine`: standalone Rust library and execution service; consumes a pinned Server v1 snapshot and owns Engine v1.
+- `litmus-controller`: standalone Go client and HTTP/SSE gateway; consumes a pinned Engine v1 snapshot and owns HTTP v1.
+- `litmus-proto`: historical only. Change protocols in their owning repositories, then explicitly update downstream copies and pins. No sibling checkout, submodule or workspace script may be required by a component build. Use `scripts/integration-test.sh` for optional cross-project checks.
 
 Each repository may include its own `AGENTS.md` with repository-specific architecture, build commands, and rules; this root `AGENTS.md` defines the workspace-wide workflow, delegation, and version-control rules.
 

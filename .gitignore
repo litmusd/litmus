@@ -6,10 +6,16 @@
 !/AGENTS.md
 !/README.md
 !/a.sh
+!/docs/
+/docs/*
+!/docs/standalone.md
+!/scripts/
+/scripts/*
+!/scripts/integration-test.sh
 
 # Explicit denials; already covered by the rule above, kept for clarity.
 /.env
 /litmus-controller/
 /litmus-engine/
-/litmus-mods/
+/litmus-server/
 /litmus-proto/
